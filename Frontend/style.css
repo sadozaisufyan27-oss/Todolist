@@ -1,0 +1,414 @@
+
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fb;
+    color: #263248;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background: #ffffff;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: #5268df;
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo h2 {
+    font-size: 22px;
+    color: #263248;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-btn,
+.clear-btn {
+    border: none;
+    padding: 10px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    background: #f0f2f8;
+    color: #526078;
+    transition: 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #5268df;
+    color: white;
+}
+
+.clear-btn {
+    background: #fff0f0;
+    color: #e34b4b;
+}
+
+.clear-btn:hover {
+    background: #e34b4b;
+    color: white;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    border-left: 4px solid #5268df;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+.stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    background: #edf0ff;
+    color: #5268df;
+}
+
+.stat-card p {
+    color: #7b8498;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    color: #263248;
+}
+
+.pending-card {
+    border-color: #f0a43a;
+}
+
+.pending-card .stat-icon {
+    background: #fff4df;
+    color: #e99a28;
+}
+
+.completed-card {
+    border-color: #20ad7a;
+}
+
+.completed-card .stat-icon {
+    background: #e4f8ef;
+    color: #20ad7a;
+}
+
+/* =========================
+   SECTION BOX
+========================= */
+
+.section-box {
+    background: white;
+    padding: 27px;
+    border-radius: 13px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.section-box h3 {
+    font-size: 20px;
+    margin-bottom: 23px;
+    color: #263248;
+}
+
+/* =========================
+   ADD TASK FORM
+========================= */
+
+#taskForm {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 13px;
+}
+
+#taskForm input,
+#taskForm select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfe3ed;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #526078;
+    background: #ffffff;
+    transition: 0.3s;
+}
+
+#taskForm input:focus,
+#taskForm select:focus {
+    border-color: #5268df;
+    box-shadow: 0 0 0 3px rgba(82,104,223,0.10);
+}
+
+.add-btn {
+    background: #5268df;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #394fc4;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   TASK TABLE
+========================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+thead {
+    background: #f4f6fc;
+}
+
+th {
+    padding: 16px 13px;
+    text-align: left;
+    color: #526078;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+td {
+    padding: 16px 13px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 14px;
+    color: #566176;
+}
+
+tbody tr:hover {
+    background: #fafbff;
+}
+
+/* =========================
+   STATUS AND PRIORITY
+========================= */
+
+.status,
+.priority {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.completed {
+    background: #e4f8ef;
+    color: #159b69;
+}
+
+.status.pending {
+    background: #fff4df;
+    color: #d99122;
+}
+
+.priority.high {
+    background: #ffe7e7;
+    color: #df4848;
+}
+
+.priority.medium {
+    background: #fff2dc;
+    color: #d99122;
+}
+
+.priority.low {
+    background: #e5f5ff;
+    color: #258ac0;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+td button {
+    padding: 7px 11px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.edit-btn {
+    background: #e9edff;
+    color: #5268df;
+}
+
+.delete-btn {
+    background: #ffe8e8;
+    color: #e34b4b;
+}
+
+.complete-btn {
+    background: #e4f8ef;
+    color: #159b69;
+}
+
+td button:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #ffffff;
+    text-align: center;
+    padding: 22px;
+    color: #8490a5;
+    font-size: 14px;
+    margin-top: 40px;
+    border-top: 1px solid #edf0f5;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1000px) {
+
+    #taskForm {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 5%;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    .nav-btn,
+    .clear-btn {
+        flex: 1;
+    }
+
+    .container {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    #taskForm {
+        grid-template-columns: 1fr;
+    }
+
+    .section-box {
+        padding: 20px 15px;
+    }
+
+    .logo h2 {
+        font-size: 19px;
+    }
+}
